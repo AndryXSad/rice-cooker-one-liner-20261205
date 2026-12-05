@@ -44,6 +44,10 @@ def check_line(line: str) -> None:
         raise ValueError("line must not be blank")
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line")
+    if line != line.strip():
+        # A stray space would still pass the gate but costs a byte in the
+        # exact-tie break (smaller text places first), so refuse it here.
+        raise ValueError("line must not start or end with whitespace")
 
 
 def main() -> None:
